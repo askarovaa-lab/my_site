@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волшебный Блог • Магия шрифтов и веб-дизайна</title>
+    <!-- Tailwind CSS через CDN для красоты и скорости -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Press+Start+2P&family=Inter:wght@400;600&display=swap');
+        
+        :root {
+            --magic-glow: 0 0 20px #a855f7;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1133 100%);
+            background-attachment: fixed;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .magic-header {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(90deg, #c026d3, #a855f7, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: magicText 3s ease-in-out infinite;
+            text-shadow: var(--magic-glow);
+        }
+        
+        @keyframes magicText {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(60deg); }
+        }
+        
+        .blog-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(168 85 247);
+        }
+        
+        .ad-icon {
+            animation: floatAd 2s ease-in-out infinite;
+        }
+        
+        .dropdown-content {
+            animation: dropdownPop 0.3s ease forwards;
+        }
+        
+        .frame-border {
+            border: 8px solid transparent;
+            border-image: linear-gradient(45deg, #c026d3, #22d3ee) 1;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+        }
+        
+        table {
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            border: 2px solid #a855f7;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen">
+
+    <!-- HEADER с фоном и магией шрифта -->
+    <header class="bg-slate-950/90 backdrop-blur-lg border-b border-purple-500 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            
+            <!-- Логотип с магией -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-cyan-400 rounded-2xl flex items-center justify-center text-3xl rotate-12">✨</div>
+                <h1 class="magic-header text-4xl font-bold tracking-tighter">ВОЛШЕБНЫЙ БЛОГ</h1>
+            </div>
+
+            <!-- Навигация -->
+            <nav class="flex items-center gap-8 text-lg">
+                <a href="#" onclick="scrollToSection('home')" class="hover:text-purple-400 transition-colors">Главная</a>
+                <a href="#" onclick="scrollToSection('posts')" class="hover:text-purple-400 transition-colors">Посты</a>
+                <a href="#" onclick="scrollToSection('magic')" class="hover:text-purple-400 transition-colors">Магия шрифтов</a>
+                
+                <!-- Выпадающий список -->
+                <div class="relative group">
+                    <button onclick="toggleDropdown()" 
+                            class="flex items-center gap-2 hover:text-purple-400 transition-colors">
+                        Категории 
+                        <span class="text-xl transition-transform group-hover:rotate-180">▼</span>
+                    </button>
+                    <div id="dropdownMenu" class="hidden absolute right-0 mt-3 w-64 bg-slate-900 border border-purple-500 rounded-3xl shadow-2xl dropdown-content py-4 px-2 text-slate-100">
+                        <a href="#" class="block px-6 py-3 hover:bg-purple-600/30 rounded-2xl flex items-center gap-3">
+                            <span class="text-2xl">🎨</span> Дизайн и CSS-магия
+                        </a>
+                        <a href="#" class="block px-6 py-3 hover:bg-purple-600/30 rounded-2xl flex items-center gap-3">
+                            <span class="text-2xl">📱</span> Адаптивные сайты
+                        </a>
+                        <a href="#" class="block px-6 py-3 hover:bg-purple-600/30 rounded-2xl flex items-center gap-3">
+                            <span class="text-2xl">🔥</span> JavaScript-заклинания
+                        </a>
+                        <a href="#" class="block px-6 py-3 hover:bg-purple-600/30 rounded-2xl flex items-center gap-3">
+                            <span class="text-2xl">📊</span> Таблицы и данные
+                        </a>
+                    </div>
+                </div>
+                
+                <button onclick="showLoginModal()" 
+                        class="bg-gradient-to-r from-purple-500 to-cyan-400 text-white px-6 py-2 rounded-3xl font-semibold hover:scale-105 transition-all flex items-center gap-2">
+                    <span>Войти</span>
+                    <span class="text-2xl"></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION с фоном и магией -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Фон с градиентом + лёгкая анимация -->
+        <div class="absolute inset-0 bg-[radial-gradient(at_center,#4f46e520_0%,transparent_70%)] animate-pulse"></div>
+        <div class="absolute inset-0 bg-[url('https://picsum.photos/id/1015/2000/1200')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
+        
+        <div class="max-w-4xl mx-auto text-center px-6 relative z-10">
+            <h2 class="magic-header text-7xl md:text-8xl font-bold leading-none mb-6 tracking-tighter">
+                ШРИФТЫ,<br>КОТОРЫЕ ЖИВУТ
+            </h2>
+            <p class="text-2xl text-cyan-300 mb-10 max-w-2xl mx-auto">
+                Здесь каждый элемент — это магия. Фон, таблицы, пароли, реклама, фреймы…<br>
+                Всё в одном волшебном блоге!
+            </p>
+            <div class="flex justify-center gap-6">
+                <button onclick="scrollToSection('posts')" 
+                        class="bg-white text-slate-950 px-10 py-5 rounded-3xl text-xl font-semibold hover:bg-purple-300 transition-all flex items-center gap-3">
+                    Читать посты 
+                    <span class="text-3xl">→</span>
+                </button>
+                <button onclick="document.getElementById('magic-frame').scrollIntoView({behavior:'smooth'})" 
+                        class="border-2 border-purple-400 px-10 py-5 rounded-3xl text-xl font-semibold hover:bg-purple-500/10 transition-all">
+                    Посмотреть фрейм
+                </button>
+            </div>
+            
+            <!-- Пример разных размеров и цветов шрифта -->
+            <div class="mt-16 flex flex-wrap justify-center gap-8 text-slate-300">
+                <div class="text-xs">Маленький шрифт</div>
+                <div class="text-base font-medium text-purple-300">Обычный</div>
+                <div class="text-2xl font-semibold text-cyan-300">Средний</div>
+                <div class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-yellow-300">Гигантский</div>
+            </div>
+        </div>
+        
+        <!-- Плавающая иконка магии -->
+        <div class="absolute bottom-10 right-10 text-8xl animate-bounce">🪄</div>
+    </section>
+
+    <!-- БЛОК ПОСТОВ -->
+    <section id="posts" class="max-w-7xl mx-auto px-6 py-20">
+        <h2 class="text-5xl font-bold text-center mb-12 magic-header">Свежие посты с нумерацией и изображениями</h2>
+        
+        <div class="grid md:grid-cols-2 gap-10">
+            
+            <!-- Пост 1 -->
+            <div class="blog-card bg-slate-900/80 border border-purple-500/30 rounded-3xl p-8">
+                <img src="https://picsum.photos/id/1015/800/400" alt="Красивый фон" 
+                     class="w-full rounded-3xl mb-6 shadow-2xl">
+                <div class="flex justify-between text-sm mb-3">
+                    <span class="bg-purple-600 text-white px-4 py-1 rounded-full">CSS-магия</span>
+                    <span class="text-slate-400">24 марта 2026</span>
+                </div>
+                <h3 class="text-3xl font-bold mb-4">Как сделать фон, который завораживает</h3>
+                <p class="text-slate-300 mb-6">В этом посте мы разберём градиенты, изображения и анимации. Всё с примерами!</p>
+                
+                <!-- Нумерация -->
+                <ol class="list-decimal pl-6 space-y-3 text-slate-300">
+                    <li>Выберите красивый градиент</li>
+                    <li>Добавьте background-attachment: fixed</li>
+                    <li>Используйте mix-blend-mode для магии</li>
+                    <li>Не забудьте анимировать!</li>
+                </ol>
+                
+                <div class="mt-8 flex items-center gap-4 text-sm">
+                    <span class="px-3 py-1 bg-cyan-900/50 rounded-2xl">12K просмотров</span>
+                    <span class="px-3 py-1 bg-cyan-900/50 rounded-2xl">❤️ 342</span>
+                </div>
+            </div>
+            
+            <!-- Пост 2 -->
+            <div class="blog-card bg-slate-900/80 border border-purple-500/30 rounded-3xl p-8">
+                <img src="https://picsum.photos/id/201/800/400" alt="Изображение таблицы" 
+                     class="w-full rounded-3xl mb-6 shadow-2xl">
+                <div class="flex justify-between text-sm mb-3">
+                    <span class="bg-pink-600 text-white px-4 py-1 rounded-full">Таблицы</span>
+                    <span class="text-slate-400">23 марта 2026</span>
+                </div>
+                <h3 class="text-3xl font-bold mb-4">Таблицы с заполнением данных и паролями</h3>
+                <p class="text-slate-300 mb-6">Настоящая магия: интерактивные таблицы + форма с паролем и иконкой ОК.</p>
+                
+                <!-- Пример таблицы прямо в посте -->
+                <table class="w-full text-sm text-left mb-6">
+                    <thead>
+                        <tr class="bg-purple-600">
+                            <th class="px-4 py-3">Элемент</th>
+                            <th class="px-4 py-3">Статус</th>
+                            <th class="px-4 py-3">Цвет</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-purple-500">
+                        <tr><td class="px-4 py-3">Фон</td><td class="px-4 py-3 text-green-400">✅ Готов</td><td class="px-4 py-3 text-purple-400">#0f172a</td></tr>
+                        <tr><td class="px-4 py-3">Выпадашка</td><td class="px-4 py-3 text-green-400">✅ Готов</td><td class="px-4 py-3 text-cyan-400">#22d3ee</td></tr>
+                    </tbody>
+                </table>
+                
+                <button onclick="alert('Вы нажали кнопку в посте! ✨')" 
+                        class="text-sm px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 rounded-3xl font-medium">
+                    Попробовать магию
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ С РЕКЛАМОЙ, ТАБЛИЦЕЙ, ФОРМОЙ И ФРЕЙМОМ -->
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-8 pb-20">
+        
+        <!-- Сайдбар с рекламой и иконкой -->
+        <div class="md:col-span-4 space-y-8">
+            
+            <!-- Иконка рекламы -->
+            <div class="bg-gradient-to-br from-orange-500 to-red-500 rounded-3xl p-8 text-center relative overflow-hidden">
+                <div class="ad-icon text-7xl mb-4 inline-block">📣</div>
+                <h4 class="text-3xl font-bold mb-2">РЕКЛАМА</h4>
+                <p class="text-white/90">Хотите такие же волшебные шрифты для вашего сайта?</p>
+                <p class="text-sm mt-6 bg-white/20 backdrop-blur-md rounded-2xl py-3 px-6 inline-flex items-center gap-3">
+                    Купить за 999₽ 
+                    <span class="text-3xl">→</span>
+                </p>
+                <div class="absolute -top-4 -right-4 text-8xl opacity-30">✨</div>
+            </div>
+            
+            <!-- Таблица с данными -->
+            <div class="bg-slate-900 rounded-3xl p-6 border border-purple-500/30">
+                <h4 class="font-semibold text-xl mb-4 flex items-center gap-2">
+                    📊 Популярные посты
+                </h4>
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-purple-300 text-sm">
+                            <th class="text-left py-3 px-4">Пост</th>
+                            <th class="text-right py-3 px-4">Просмотры</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm divide-y divide-purple-900">
+                        <tr>
+                            <td class="py-4 px-4">Магия градиентов</td>
+                            <td class="py-4 px-4 text-right font-mono">184 920</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4">Выпадающие списки</td>
+                            <td class="py-4 px-4 text-right font-mono">98 442</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4">Пароли и OK</td>
+                            <td class="py-4 px-4 text-right font-mono">67 331</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Форма с паролем и иконкой ОК -->
+            <div class="bg-slate-900 rounded-3xl p-8 border border-cyan-400/30">
+                <h4 class="font-semibold text-xl mb-6">Заполните данные</h4>
+                <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest mb-2 text-slate-400">Ваш email</label>
+                        <input type="email" value="magic@blog.ru" 
+                               class="w-full bg-slate-800 border border-purple-500 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest mb-2 text-slate-400">Пароль</label>
+                        <input id="passwordInput" type="password" placeholder="••••••••" 
+                               class="w-full bg-slate-800 border border-purple-500 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    
+                    <button type="submit"
+                            class="w-full bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 py-5 rounded-3xl font-bold text-xl flex items-center justify-center gap-4 hover:scale-105 transition-all">
+                        ОТПРАВИТЬ
+                        <span class="text-3xl">✅</span>
+                    </button>
+                </form>
+                <p id="formResult" class="text-center text-sm mt-4 text-green-400 hidden">Данные отправлены! ✨</p>
+            </div>
+        </div>
+        
+        <!-- Основной контент с фреймом и магией -->
+        <div id="magic" class="md:col-span-8">
+            <div class="frame-border bg-slate-900 rounded-3xl p-8">
+                <h3 class="text-4xl font-bold mb-6 flex items-center gap-4">
+                    <span>🪟</span> 
+                    Фрейм с настоящей магией шрифтов
+                </h3>
+                
+                <!-- Фрейм -->
+                <iframe id="magic-frame" 
+                        srcdoc="
+                        &lt;!DOCTYPE html&gt;
+                        &lt;html&gt;&lt;body style='background: linear-gradient(45deg, #581c87, #0ea5e9); color: white; height: 100%; display: grid; place-items: center; font-family: system-ui;'&gt;
+                            &lt;h1 style='font-size: 4rem; font-weight: 900; text-shadow: 0 0 40px #fff; animation: pulse 2s infinite;'&gt;МАГИЯ ВНУТРИ!&lt;/h1&gt;
+                            &lt;p style='font-size: 1.5rem; text-align: center; max-width: 400px;'&gt;Это живой iframe с анимированным текстом и градиентом. Всё работает прямо здесь!&lt;/p&gt;
+                            &lt;style&gt;@keyframes pulse { 50% { transform: scale(1.1); } }&lt;/style&gt;
+                        &lt;/body&gt;&lt;/html&gt;"
+                        width="100%" height="420" 
+                        class="rounded-2xl border-0 shadow-inner"></iframe>
+                
+                <p class="text-slate-400 text-center mt-6 text-sm">Это настоящий &lt;iframe&gt; с собственной страницей. Можно встраивать что угодно: видео, карты, другие сайты.</p>
+            </div>
+            
+            <!-- Ещё немного магии шрифтов -->
+            <div class="mt-12 grid grid-cols-3 gap-6 text-center">
+                <div class="bg-gradient-to-br from-purple-600 to-pink-600 p-6 rounded-3xl">
+                    <p class="text-6xl font-black">Aa</p>
+                    <p class="text-sm mt-2">Playfair Display</p>
+                </div>
+                <div class="bg-gradient-to-br from-cyan-500 to-blue-600 p-6 rounded-3xl">
+                    <p class="text-6xl font-black tracking-[4px]">CSS</p>
+                    <p class="text-sm mt-2">Press Start 2P</p>
+                </div>
+                <div class="bg-gradient-to-br from-amber-400 to-orange-600 p-6 rounded-3xl">
+                    <p class="text-6xl font-bold animate-pulse">✦</p>
+                    <p class="text-sm mt-2">Интерактивная анимация</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 py-12 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <p>© 2026 Волшебный Блог • Все элементы на месте: фон, выпадашка, нумерация, реклама, изображения, таблицы, пароль + ✅, фреймы и магия шрифтов!</p>
+            <p class="mt-4 md:mt-0">Скопируйте этот код и запускайте свой сайт за 10 секунд 🔥</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для логина (демо) -->
+    <div onclick="if(event.target.id==='loginModal')hideLoginModal()" 
+         id="loginModal" 
+         class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-slate-900 rounded-3xl max-w-md w-full mx-4 p-10">
+            <h3 class="text-3xl font-bold mb-8">Вход в волшебный аккаунт</h3>
+            <input type="text" placeholder="Логин" class="w-full mb-4 bg-slate-800 rounded-2xl px-6 py-5">
+            <input type="password" placeholder="Пароль" class="w-full mb-8 bg-slate-800 rounded-2xl px-6 py-5">
+            <button onclick="hideLoginModal()" 
+                    class="w-full py-6 bg-gradient-to-r from-purple-500 to-cyan-400 text-slate-950 rounded-3xl text-xl font-bold flex items-center justify-center gap-3">
+                Войти 
+                <span class="text-4xl">✅</span>
+            </button>
+            <p class="text-center text-xs mt-6 text-slate-400"></p>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Tailwind
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        configUser: userConfig,
+                        theme: {
+                            extend: {},
+                        },
+                    }
+                },
+                theme: {
+                    extend: {},
+                },
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            return {
+                configUser: initializeTailwind().config({}),
+                theme: initializeTailwind().theme,
+            }
+        })
+
+        // Выпадающий список
+        function toggleDropdown() {
+            const menu = document.getElementById('dropdownMenu')
+            menu.classList.toggle('hidden')
+        }
+        
+        // Закрывать выпадашку при клике вне
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('dropdownMenu')
+            if (!e.target.closest('.relative')) menu.classList.add('hidden')
+        })
+        
+        // Прокрутка к секциям
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' })
+        }
+        
+        // Форма с паролем
+        function handleFormSubmit(e) {
+            e.preventDefault()
+            const result = document.getElementById('formResult')
+            const pass = document.getElementById('passwordInput').value
+            result.classList.remove('hidden')
+            result.textContent = pass ? 'Пароль принят! Данные отправлены ✨' : 'Пароль пустой, но ОК всё равно работает!'
+            setTimeout(() => {
+                result.classList.add('hidden')
+            }, 3000)
+        }
+        
+        // Модальное окно
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden')
+            document.getElementById('loginModal').classList.add('flex')
+        }
+        function hideLoginModal() {
+            const modal = document.getElementById('loginModal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        console.log('%c✅ Сайт «Волшебный Блог» полностью готов! Все элементы на месте.', 'color:#c026d3; font-size:18px; font-weight:bold')
+    </script>
+</body>
+</html>
+
